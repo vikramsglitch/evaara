@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Evaara Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* 🌙 Dark Mode */
+    body.dark {
+      background: linear-gradient(135deg, #1e1e2f, #121212);
+      color: #e0e0e0;
+    }
+    body.dark .evaara-header {
+      background: #2a2a3d;
+      border-bottom: 1px solid #3a3a4f;
+    }
+    body.dark .evaara-title {
+      color: #9f7bff;
+    }
+    body.dark .evaara-chat-window {
+      background: #1a1a26;
+    }
+    body.dark .bubble-content {
+      background: #2f2f47;
+      color: #d3c9ff;
+    }
+    body.dark .user-bubble .bubble-content {
+      background: #3d2b5a;
+      color: #f0e6ff;
+      border: 1px solid #6f4edb;
+    }
+    body.dark .evaara-input-bar {
+      background: #2a2a3d;
+      border-top: 1px solid #3a3a4f;
+    }
+    body.dark .evaara-input {
+      background: #1f1f2f;
+      color: #e0e0e0;
+    }
+
+    /* ☀️ Light Mode */
+    body.light {
+      background: linear-gradient(90deg, #f0f0f0, #ffffff);
+      color: #333;
+    }
+    body.light .evaara-header {
+      background: #fff;
+      border-bottom: 1px solid #eaeaea;
+    }
+    body.light .evaara-title {
+      color: #8a5def;
+    }
+    body.light .evaara-chat-window {
+      background: #f7f6fb;
+    }
+    body.light .bubble-content {
+      background: #ede4fa;
+      color: #5c4175;
+    }
+    body.light .user-bubble .bubble-content {
+      background: #fff;
+      color: #8a5def;
+      border: 1px solid #ecdffd;
+    }
+    body.light .evaara-input-bar {
+      background: #fff;
+      border-top: 1px solid #eaeaea;
+    }
+    body.light .evaara-input {
+      background: #f7f6fb;
+      color: #333;
+    }
+
+    /* Common Styles */
+    .evaara-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .evaara-logo {
+      height: 40px;
+      margin-right: 12px;
+      border-radius: 30%;
+    }
+    .evaara-title {
+      font-size: 1.6em;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .evaara-chat-window {
+      padding: 32px 12px 80px 12px;
+      min-height: 70vh;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .chat-bubble {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .evaara-bubble .evaara-logo-small {
+      height: 28px;
+      margin-right: 10px;
+      flex-shrink: 0;
+      border-radius: 50%;
+    }
+    .bubble-content {
+      border-radius: 18px 18px 18px 6px;
+      padding: 12px 18px;
+      max-width: 70%;
+      font-size: 1.03em;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .user-bubble {
+      justify-content: flex-end;
+    }
+    .evaara-input-bar {
+      display: flex;
+      padding: 14px 12px;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+      left: 0;
+    }
+    .evaara-input {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      margin-right: 10px;
+      font-size: 1em;
+      outline: none;
+    }
+    .evaara-send-btn {
+      background: linear-gradient(90deg, #9f5cdf, #58e3e3);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      transition: opacity 0.2s;
+    }
+    .evaara-send-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Toggle Button */
+    .toggle-btn {
+      background: #444;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+    body.light .toggle-btn {
+      background: #ddd;
+      color: #333;
+    }
+  </style>
+</head>
+<body class="dark">
+  <!-- Header -->
+  <header class="evaara-header">
+    <div style="display:flex; align-items:center;">
+      <img src="./e.png" alt="Evaara Logo" class="evaara-logo"/>
+      <span class="evaara-title">Evaara</span>
+    </div>
+    <button class="toggle-btn" id="toggleTheme">☀️ Light Mode</button>
+  </header>
+
+  <!-- Chat Window -->
+  <div class="evaara-chat-window" id="chatWindow">
+    <div class="chat-bubble evaara-bubble">
+      <img src="./e.png" alt="Evaara Logo" class="evaara-logo-small"/>
+      <div class="bubble-content">
+        Hello! I’m Evaara, your virtual friend. How can I assist you today?
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Bar -->
+  <footer class="evaara-input-bar">
+    <input type="text" placeholder="Type your message..." class="evaara-input" id="evaaraInput"/>
+    <button class="evaara-send-btn" id="sendBtn">Send</button>
+  </footer>
+
+  <script>
+    const chatWindow = document.getElementById('chatWindow');
+    const evaaraInput = document.getElementById('evaaraInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const toggleBtn = document.getElementById('toggleTheme');
+    const logoUrl = "./e.png"; // Replace with your logo URL
+
+    // Theme Toggle
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('light');
+      toggleBtn.textContent = document.body.classList.contains('dark') ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+
+    async function sendMessage() {
+      const text = evaaraInput.value.trim();
+      if (!text) return;
+
+      // User bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble user-bubble';
+      userBubble.innerHTML = `<div class="bubble-content">${escapeHtml(text)}</div>`;
+      chatWindow.appendChild(userBubble);
+      evaaraInput.value = '';
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+
+      // Streaming reply
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        // Create Evaara bubble
+        let evaaraBubble = document.createElement('div');
+        evaaraBubble.className = 'chat-bubble evaara-bubble';
+        evaaraBubble.innerHTML = `
+          <img src="${logoUrl}" alt="Evaara Logo" class="evaara-logo-small"/>
+          <div class="bubble-content"></div>
+        `;
+        const bubbleContent = evaaraBubble.querySelector('.bubble-content');
+        chatWindow.appendChild(evaaraBubble);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const chunk = decoder.decode(value, { stream: true });
+          chunk.split("\n").forEach(line => {
+            if (line.startsWith("data: ")) {
+              const textPart = line.replace("data: ", "");
+              bubbleContent.textContent += textPart;
+              chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+          });
+        }
+      } catch (error) {
+        console.error("Stream error:", error);
+      }
+    }
+
+    evaaraInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    sendBtn.addEventListener('click', sendMessage);
+
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
